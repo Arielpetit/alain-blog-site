@@ -44,7 +44,7 @@ export function PhotoGallery({ photos, alt, labels }: { photos: Photo[]; alt: st
               className={cn("group/ph relative block w-full overflow-hidden rounded-xl bg-navy ring-1 ring-line transition-shadow hover:ring-accent", single ? "aspect-[16/9]" : "aspect-[4/3]")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.url} alt={p.caption || `${alt} ${i + 1}`} loading="lazy" className={cn("h-full w-full object-cover transition-transform duration-500 group-hover/ph:scale-105", single && "object-[center_22%]")} />
+              <img src={p.url} alt={p.caption || `${alt} ${i + 1}`} loading="lazy" className={cn("h-full w-full object-cover transition-transform duration-500 group-hover/ph:scale-105", single ? "object-[center_22%]" : "object-[center_15%]")} />
             </button>
           </li>
         ))}
@@ -54,12 +54,12 @@ export function PhotoGallery({ photos, alt, labels }: { photos: Photo[]; alt: st
         ref={dialog}
         onClose={() => setIndex(null)}
         onClick={(e) => e.target === dialog.current && close()}
-        className="m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-transparent p-0 text-white backdrop:bg-black/85"
+        className="m-auto h-dvh max-h-none w-screen max-w-none border-0 bg-transparent p-0 text-white backdrop:bg-black/90!"
       >
         {current && (
-          <div className="relative grid h-full place-items-center p-3 sm:p-10" onClick={(e) => e.target === e.currentTarget && close()}>
+          <div className="relative flex h-full flex-col items-center justify-center px-3 py-16 sm:px-24" onClick={(e) => e.target === e.currentTarget && close()}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={current.url} alt={current.caption || alt} className="max-h-full max-w-full rounded-lg object-contain shadow-2xl" />
+            <img src={current.url} alt={current.caption || alt} className="h-auto max-h-[72dvh] w-auto max-w-full rounded-lg object-contain shadow-2xl sm:max-w-[56rem]" />
             {current.caption && <p className="absolute inset-x-0 bottom-3 text-center text-sm text-white/80 sm:bottom-5">{current.caption}</p>}
             <button type="button" onClick={close} className="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20 sm:right-6 sm:top-6" aria-label={labels.close}>
               <X className="size-5" />
