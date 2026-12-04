@@ -5,7 +5,14 @@ import { cn, formatDate } from "@/lib/utils";
 import { localePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
-export function DateBlock({ date, upcoming, lang, className }: { date: string; upcoming?: boolean; lang: Locale; className?: string }) {
+export function DateBlock({ date, upcoming, lang, className, yearOnly }: { date: string; upcoming?: boolean; lang: Locale; className?: string; yearOnly?: boolean }) {
+  if (yearOnly) {
+    return (
+      <div className={cn("flex w-16 shrink-0 items-center justify-center rounded-xl py-4 text-center sm:w-20", upcoming ? "bg-primary text-primary-fg" : "bg-accent-soft text-accent-dark", className)}>
+        <span className="font-serif text-lg font-semibold leading-none sm:text-xl">{new Date(date).getUTCFullYear()}</span>
+      </div>
+    );
+  }
   return (
     <div
       className={cn(
@@ -21,7 +28,7 @@ export function DateBlock({ date, upcoming, lang, className }: { date: string; u
   );
 }
 
-type WithMedia = Conference & { videos?: unknown[]; photos?: unknown[] };
+type WithMedia = Conference & { videos?: unknown[]; photos?: unknown[]; yearOnly?: boolean };
 
 export function ConferenceItem({ conf, upcoming, lang }: { conf: WithMedia; upcoming?: boolean; lang: Locale }) {
   const t = getDictionary(lang);
@@ -34,11 +41,11 @@ export function ConferenceItem({ conf, upcoming, lang }: { conf: WithMedia; upco
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={conf.image} alt="" loading="lazy" className="img-zoom h-full w-full object-cover object-[center_22%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 to-transparent" />
-          <DateBlock date={conf.date} upcoming={upcoming} lang={lang} className="absolute bottom-3 left-4 shadow-lg sm:bottom-4 sm:left-6" />
+          <DateBlock date={conf.date} yearOnly={conf.yearOnly} upcoming={upcoming} lang={lang} className="absolute bottom-3 left-4 shadow-lg sm:bottom-4 sm:left-6" />
         </div>
       )}
       <div className="flex flex-1 gap-4 p-4 sm:gap-5 sm:p-6">
-        {!conf.image && <DateBlock date={conf.date} upcoming={upcoming} lang={lang} className="self-start" />}
+        {!conf.image && <DateBlock date={conf.date} yearOnly={conf.yearOnly} upcoming={upcoming} lang={lang} className="self-start" />}
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-center gap-2">
             <span className="badge">{conf.role}</span>

@@ -35,15 +35,17 @@ export function localizePublication(p: Publication, lang: Locale): Publication &
   };
 }
 
-export function localizeConference(c: Conference, lang: Locale): Conference & { videos: { title: string; url: string; poster?: string }[]; photos: { url: string; caption?: string }[] } {
+export function localizeConference(c: Conference, lang: Locale): Conference & { videos: { title: string; url: string; poster?: string }[]; photos: { url: string; caption?: string }[]; yearOnly: boolean } {
   const photos = c.i18n?.fr?.photos ?? [];
+  const yearOnly = Boolean(c.i18n?.fr?.yearOnly);
   const videos = (c.i18n?.fr?.videos ?? []).map((v) => ({ title: lang === "en" && v.titleEn ? v.titleEn : v.title, url: v.url, poster: v.poster }));
   const en = lang === "en" ? c.i18n?.en : undefined;
-  if (!en) return { ...c, videos, photos };
+  if (!en) return { ...c, videos, photos, yearOnly };
   return {
     ...c,
     videos,
     photos,
+    yearOnly,
     title: pick(c.title, en.title),
     event: pick(c.event, en.event),
     location: pick(c.location, en.location),

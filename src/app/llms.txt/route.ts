@@ -24,7 +24,7 @@ export async function GET() {
       ? `## Publications et travaux\n${pubs.map((p) => `- [${clean(p.title)}](${SITE_URL}/publications/${p.id}) — ${p.authors}, ${clean(p.venue)}, ${p.year}`).join("\n")}`
       : "",
     articles.length ? `## Articles\n${articles.map((a) => `- [${clean(a.title)}](${SITE_URL}/articles/${a.slug}) — ${clean(a.excerpt)}`).join("\n")}` : "",
-    confs.length ? `## Conférences\n${confs.map((c) => `- [${clean(c.title)}](${SITE_URL}/conferences/${c.id}) — ${clean(c.event)}, ${c.location}, ${c.date}`).join("\n")}` : "",
+    confs.length ? `## Conférences\n${confs.map((c) => `- [${clean(c.title)}](${SITE_URL}/conferences/${c.id}) — ${clean(c.event)}, ${c.location}, ${c.i18n?.fr?.yearOnly ? c.date.slice(0, 4) : c.date}`).join("\n")}` : "",
     `## Flux et plan du site\n- RSS : ${SITE_URL}/rss.xml\n- Sitemap : ${SITE_URL}/sitemap.xml`,
   ];
   return new Response(sections.filter(Boolean).join("\n\n") + "\n", { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });

@@ -31,6 +31,10 @@ export default async function EditConference({ params }: { params: Promise<{ id:
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Date" htmlFor="date" required>
                 <input id="date" name="date" type="date" required defaultValue={c.date} className="field" />
+                <label className="mt-2 flex items-center gap-2 text-sm text-muted">
+                  <input type="checkbox" name="yearOnly" defaultChecked={c.i18n?.fr?.yearOnly} />
+                  Date exacte inconnue : afficher seulement l'année
+                </label>
               </Field>
               <Field label="Lien vers le programme" htmlFor="link">
                 <input id="link" name="link" type="url" defaultValue={c.link} className="field" placeholder="https://" />

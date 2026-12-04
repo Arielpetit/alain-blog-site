@@ -50,7 +50,7 @@ export default async function ConferencePage({ params }: Props) {
   const path = localePath(lang, `/conferences/${conf.id}`);
 
   const info = [
-    { icon: Calendar, label: c.infoDate, value: formatDate(conf.date, undefined, lang) },
+    { icon: Calendar, label: c.infoDate, value: conf.yearOnly ? conf.date.slice(0, 4) : formatDate(conf.date, undefined, lang) },
     { icon: Users, label: c.infoEvent, value: conf.event },
     { icon: MapPin, label: c.infoPlace, value: conf.location },
     { icon: UserRound, label: c.infoRole, value: conf.role },
@@ -78,7 +78,7 @@ export default async function ConferencePage({ params }: Props) {
             {conf.event} · {conf.location}
           </p>
           <div className="mt-6 flex animate-fade-up items-center gap-4 [animation-delay:220ms]">
-            <DateBlock date={conf.date} upcoming lang={lang} />
+            <DateBlock date={conf.date} yearOnly={conf.yearOnly} upcoming lang={lang} />
           </div>
         </div>
       </header>

@@ -206,7 +206,8 @@ export async function saveConference(form: FormData) {
     if (f.size > MAX_UPLOAD) throw new Error("Fichier trop volumineux (15 Mo maximum).");
     photos.push({ url: await db.uploadMedia(f, "conferences") });
   }
-  const fr = { ...(videos.length ? { videos } : {}), ...(photos.length ? { photos } : {}) };
+  const yearOnly = Boolean(form.get("yearOnly"));
+  const fr = { ...(videos.length ? { videos } : {}), ...(photos.length ? { photos } : {}), ...(yearOnly ? { yearOnly } : {}) };
 
   await db.upsertConference(id, {
     title: str(form, "title"),
@@ -219,7 +220,7 @@ export async function saveConference(form: FormData) {
     slidesUrl: await media(form, { file: "slidesFile", url: "slidesUrl", remove: "removeSlides", current: existing?.slidesUrl ?? "", folder: "conferences" }),
     image: await media(form, { file: "imageFile", url: "image", remove: "removeImage", current: existing?.image ?? "", folder: "conferences" }),
     i18n: {
-      ...(fr.videos?.length || fr.photos?.length ? { fr } : {}),
+      ...(Object.keys(fr).length ? { fr } : {}),
       ...enFields(form, ["title", "event", "location", "role", "description"]),
     },
   });

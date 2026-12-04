@@ -107,6 +107,7 @@ export const CONFERENCE_ROLES = [
   "Panéliste",
   "Modérateur",
   "Président de séance",
+  "Lauréat",
 ] as const;
 
 export type Conference = {
@@ -122,7 +123,8 @@ export type Conference = {
   image: string;
   i18n: {
     /** fr.videos : vidéos de l'intervention (fichiers hébergés ou liens). */
-    fr?: { videos?: ConferenceVideo[]; photos?: ConferencePhoto[] };
+    /** fr.yearOnly : date exacte inconnue, seule l'année est affichée. */
+    fr?: { videos?: ConferenceVideo[]; photos?: ConferencePhoto[]; yearOnly?: boolean };
     en?: Partial<Pick<Conference, "title" | "event" | "location" | "role" | "description">>;
   };
 };
