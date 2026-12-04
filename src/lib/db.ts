@@ -212,7 +212,9 @@ export async function uploadMedia(file: File, folder: string) {
   const dot = file.name.lastIndexOf(".");
   const ext = dot >= 0 ? file.name.slice(dot).toLowerCase() : "";
   const base = slugify(dot >= 0 ? file.name.slice(0, dot) : file.name) || "fichier";
-  const path = `${folder}/${base}-${randomBytes(3).toString("hex")}${ext}`;
+  // Le nom du docteur dans le nom de fichier aide le référencement des images.
+  const prefix = file.type.startsWith("image/") && !base.includes("gnassoumari") ? "alain-gnassoumari-" : "";
+  const path = `${folder}/${prefix}${base}-${randomBytes(3).toString("hex")}${ext}`;
   const { error } = await sb().storage.from(MEDIA_BUCKET).upload(path, file, {
     contentType: file.type || undefined,
     cacheControl: "31536000",

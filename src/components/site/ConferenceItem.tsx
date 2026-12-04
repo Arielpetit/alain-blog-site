@@ -39,7 +39,7 @@ export function ConferenceItem({ conf, upcoming, lang }: { conf: WithMedia; upco
       {conf.image && (
         <div className="relative aspect-[16/9] overflow-hidden bg-navy">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={conf.image} alt="" loading="lazy" className="img-zoom h-full w-full object-cover object-[center_22%]" />
+          <img src={conf.image} alt={conf.title} loading="lazy" className="img-zoom h-full w-full object-cover object-[center_22%]" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/60 to-transparent" />
           <DateBlock date={conf.date} yearOnly={conf.yearOnly} upcoming={upcoming} lang={lang} className="absolute bottom-3 left-4 shadow-lg sm:bottom-4 sm:left-6" />
         </div>

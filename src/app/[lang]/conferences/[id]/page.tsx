@@ -3,8 +3,8 @@ import { buildMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, ExternalLink, MapPin, PlayCircle, Presentation, UserRound, Users } from "lucide-react";
-import { getConferences } from "@/lib/db";
-import { formatDate } from "@/lib/utils";
+import { getConferences, getProfile } from "@/lib/db";
+import { formatDate, SITE_URL } from "@/lib/utils";
 import { DateBlock } from "@/components/site/ConferenceItem";
 import { ConferenceItem } from "@/components/site/ConferenceItem";
 import { PhotoGallery } from "@/components/site/PhotoGallery";
@@ -45,6 +45,8 @@ export default async function ConferencePage({ params }: Props) {
   const c = t.conferences;
   const today = new Date().toISOString().slice(0, 10);
   const upcoming = conf.date >= today;
+  const { name } = await getProfile();
+  const photoAlt = `${name} — ${conf.title}`;
   const photos = [...(conf.image ? [{ url: conf.image, caption: undefined as string | undefined }] : []), ...conf.photos].filter((p, i, a) => a.findIndex((x) => x.url === p.url) === i);
   const others = all.filter((x) => x.id !== conf.id).slice(0, 2);
   const path = localePath(lang, `/conferences/${conf.id}`);
@@ -59,6 +61,21 @@ export default async function ConferencePage({ params }: Props) {
 
   return (
     <>
+      {photos.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "ImageGallery",
+              name: photoAlt,
+              url: `${SITE_URL}${path}`,
+              about: { "@type": "Person", "@id": `${SITE_URL}/#person`, name },
+              associatedMedia: photos.map((p, i) => ({ "@type": "ImageObject", contentUrl: p.url, name: `${photoAlt} (photo ${i + 1})` })),
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <header className="relative isolate overflow-hidden bg-navy-deep text-white">
         {conf.image && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -106,7 +123,7 @@ export default async function ConferencePage({ params }: Props) {
               <h2 className="mb-4 text-xl font-semibold text-ink sm:text-2xl">
                 {c.photos} <span className="text-base font-normal text-muted">({photos.length})</span>
               </h2>
-              <PhotoGallery photos={photos} alt={conf.title} labels={{ close: t.nav.closeMenu, prev: c.prevPhoto, next: c.nextPhoto }} />
+              <PhotoGallery photos={photos} alt={photoAlt} labels={{ close: t.nav.closeMenu, prev: c.prevPhoto, next: c.nextPhoto }} />
             </Reveal>
           )}
 
